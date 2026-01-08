@@ -1,8 +1,6 @@
-**Notes:**
+===Bioinfo Prep===
 
-**Bioinfo Prep**
-
-Wiki Editing:
+=====Wiki Editing:=====
 
 * Wiki applies styles through CSS
 
@@ -27,6 +25,11 @@ Use characters at start of line to make:
 * to revert changes to a page, access page through a link to the Recent Changes special page: Special:Recentchanges. Find page to revert, click on hist link, click on version you need, click edit and save page.
 
 * subpages are created with a backslash, so your Course Journal page should be [[User:/Journal]]
+
+===Docker===
+
+
+
 
 
 
