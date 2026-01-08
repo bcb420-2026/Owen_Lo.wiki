@@ -10,36 +10,6 @@ Email address: owen.lo@mail.utoronto.ca
 
 [[Owen_Lo:/Journal]]
 
-**Notes:**
-
-**Bioinfo Prep**
-
-Wiki Editing:
-
-* Wiki applies styles through CSS
-
-* HTML tags can be used, Javascript won't work
-
-Use characters at start of line to make:
-
-* bulleted list
-
-1. numbered list
-
-; term
-
-: definition
-
-* to create a new page, insert a link to a Wiki page with page name that doesn't exist yet. Page will be created when you click on link
-
-* namespaces: special collections in which some pages are held. Indicated by prefixes to page name
-
-* use headers to create sections & subsections: header levels defined by number of = before and after header text
-
-* to revert changes to a page, access page through a link to the Recent Changes special page: Special:Recentchanges. Find page to revert, click on hist link, click on version you need, click edit and save page.
-
-* subpages are created with a backslash, so your Course Journal page should be [[User:/Journal]]
-
 
 
 
