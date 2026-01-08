@@ -28,10 +28,16 @@ Use characters at start of line to make:
 
 ===Docker===
 
+attempt to run bcb420-2026 image in Windows PowerShell with command: 
 
+docker run -e PASSWORD=changeit  -v "${PWD}":/home/rstudio/projects -p 8787:8787 risserlin/bcb420-base-image:winter2026
 
+gets docker: invalid reference format
 
+attempt two with:
 
+docker run -e PASSWORD=changeit  -v "${PWD}:\Users\owenl\Downloads" -p 8787:8787 risserlin/bcb420-base-image:winter2026
 
+stalls after: [services.d] done.
 
-
+Success pulling and running bcb420-2026 with docker GUI
