@@ -41,3 +41,31 @@ docker run -e PASSWORD=changeit  -v "${PWD}:\Users\owenl\Downloads" -p 8787:8787
 stalls after: [services.d] done.
 
 Success pulling and running bcb420-2026 with docker GUI
+
+Restarting PowerShell, docker images shows that bcb420-2026 image is in use
+
+In use means at least one container based on the image exists on the computer, not necessarily that one is running
+
+docker ps shows no containers running
+
+=====Making Docker image=====
+
+* Dockerfile created containing code: 
+
+FROM risserlin/bcb420-base-image:winter2026
+
+RUN R -e "install.packages('pheatmap'); BiocManager::install(c('DESeq2', 'enrichplot'), update=FALSE)"
+
+* Image built with:
+
+docker build -t bcb420_wenloow .
+
+* docker images now shows both the original bcb420 image and bcb420_wenloow:latest
+
+docker run bcb420_wenloow:latest
+
+* docker images now shows both images in use
+
+=====Writing Rnotebook=====
+
+
