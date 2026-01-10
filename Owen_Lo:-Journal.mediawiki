@@ -60,9 +60,11 @@ RUN R -e "install.packages('pheatmap'); BiocManager::install(c('DESeq2', 'enrich
 
 docker build -t bcb420_wenloow .
 
+
 * docker images now shows both the original bcb420 image and bcb420_wenloow:latest
 
 docker run bcb420_wenloow:latest
+
 
 * docker images now shows both images in use
 
@@ -79,6 +81,7 @@ docker run bcb420_wenloow:latest
 * Notebook run in bcb420_wenloow:latest container using:
 
 docker run --rm -v ${PWD}:/work bcb420_wenloow:latest Rscript -e "rmarkdown::render('/work/docker_test_1.Rmd')"
+
 
 * Rendering successful!
 
