@@ -68,4 +68,17 @@ docker run bcb420_wenloow:latest
 
 =====Writing Rnotebook=====
 
+* matrix of 5 genes by 10 samples (5 condition and 5 control) created with expression values randomly sampled between 100 and 10,000
+
+* DESeq dataframe created from matrix using cond and ctrl samples as separate conditions
+
+* counts in DESeq dataframe normalized
+
+* fold changes calculated by dividing gene means of normalized expression values in cond columns by means of normalized expression values in ctrl columns
+
+* Notebook run in bcb420_wenloow:latest container using:
+
+docker run --rm -v ${PWD}:/work bcb420_wenloow:latest Rscript -e "rmarkdown::render('/work/docker_test_1.Rmd')"
+
+* Rendering successful!
 
