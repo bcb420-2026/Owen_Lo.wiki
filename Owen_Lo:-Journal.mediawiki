@@ -1,32 +1,56 @@
-===Bioinfo Prep===
+<!-- HTML comments will not be rendered by the wiki. -->
 
-=====Wiki Editing:=====
+<div class="b1">
+Sample Journal
+</div>
 
-* Wiki applies styles through CSS
+<!-- To position the table of contents at a particular position, include -->
+<!-- the __TOC__ "magic text" -->
 
-* HTML tags can be used, Javascript won't work
+{{Vspace}}
 
-Use characters at start of line to make:
+__TOC__
 
-* bulleted list
+{{Vspace}}
 
-1. numbered list
+<!-- BEGIN template for one entry -->
+== <my activity> ==
 
-; term
+;Objective
+: text ...
 
-: definition
+<div class="time-estimate">
+Time estimated: XXX h; taken XXX h; date started: 2017-MM-DD; date completed: 2017-MM-DD
+</div>
 
-* to create a new page, insert a link to a Wiki page with page name that doesn't exist yet. Page will be created when you click on link
+===Progress===
 
-* namespaces: special collections in which some pages are held. Indicated by prefixes to page name
+;Activity 1
+: Notes ...
 
-* use headers to create sections & subsections: header levels defined by number of = before and after header text
+;Activity 2
+: Notes ...
 
-* to revert changes to a page, access page through a link to the Recent Changes special page: Special:Recentchanges. Find page to revert, click on hist link, click on version you need, click edit and save page.
+=== Conclusion and outlook===
 
-* subpages are created with a backslash, so your Course Journal page should be [[User:/Journal]]
+Describe ...
 
-===Docker===
+{{Vspace}}
+
+<!-- END of template for one entry -->
+
+=1. Learning Docker= 
+
+==1.1. Running BCB420 Docker Container==
+
+; Objective
+: Download and run the bcb420-2026 Docker image
+
+Time estimated: 30 min; taken 1 h; date started: 2026-01-06; date completed: 2026-01-06
+
+===Progress===
+
+;Making Docker Image
 
 attempt to run bcb420-2026 image in Windows PowerShell with command: 
 
@@ -48,8 +72,6 @@ In use means at least one container based on the image exists on the computer, n
 
 docker ps shows no containers running
 
-=====Making Docker image=====
-
 * Dockerfile created containing code: 
 
 FROM risserlin/bcb420-base-image:winter2026
@@ -60,17 +82,15 @@ RUN R -e "install.packages('pheatmap'); BiocManager::install(c('DESeq2', 'enrich
 
 docker build -t bcb420_wenloow .
 
-
 * docker images now shows both the original bcb420 image and bcb420_wenloow:latest
 
 docker run bcb420_wenloow:latest
 
-
 * docker images now shows both images in use
 
-=====Writing Rnotebook=====
+;Writing Rnotebook
 
-* matrix of 5 genes by 10 samples (5 condition and 5 control) created with expression values randomly sampled between 100 and 10,000
+: matrix of 5 genes by 10 samples (5 condition and 5 control) created with expression values randomly sampled between 100 and 10,000
 
 * DESeq dataframe created from matrix using cond and ctrl samples as separate conditions
 
