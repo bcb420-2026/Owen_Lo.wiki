@@ -90,18 +90,54 @@ docker run bcb420_wenloow:latest
 
 ;Writing Rnotebook
 
-: matrix of 5 genes by 10 samples (5 condition and 5 control) created with expression values randomly sampled between 100 and 10,000
+: R code below
 
-* DESeq dataframe created from matrix using cond and ctrl samples as separate conditions
+```R
+library(DESeq2)
 
-* counts in DESeq dataframe normalized
+set.seed(584)
 
-* fold changes calculated by dividing gene means of normalized expression values in cond columns by means of normalized expression values in ctrl columns
+# 5 by 10 matrix of random integers between 100 and 10000 simulating gene expression counts
+n_genes = 5
+n_samples = 10
+x_matrix <- matrix(
+  sample(100:10000, n_genes * n_samples, replace = TRUE),
+  nrow = n_genes,
+  ncol = n_samples
+)
+
+# defining row and column names
+rownames(x_matrix) <- c("gene1", "gene2", "gene3", "gene4", "gene5")
+colnames(x_matrix) <- c(paste0("cond", 1:5), paste0("ctrl", 1:5))
+
+# separate condition and control columns
+coldata <- data.frame(
+  condition = factor(rep(c("cond", "ctrl"), each = 5)),
+  row.names = colnames(x_matrix)
+)
+
+# create a DEseq data set
+dds <- DESeqDataSetFromMatrix(
+  countData = x_matrix,
+  colData = coldata,
+  design = ~ condition
+)
+
+dds <- estimateSizeFactors(dds)
+norm_counts <- counts(dds, normalized = TRUE)
+
+# calculate fold changes using gene means of deseq normalized expression data under condition and control
+condition_mean <- rowMeans(norm_counts[, 1:5])
+control_mean <- rowMeans(norm_counts[, 6:10])
+fold_change <- condition_mean / control_mean
+
+data.frame(gene = rownames(x_matrix),
+           fc = fold_change)
+```
 
 * Notebook run in bcb420_wenloow:latest container using:
 
 docker run --rm -v ${PWD}:/work bcb420_wenloow:latest Rscript -e "rmarkdown::render('/work/docker_test_1.Rmd')"
-
 
 * Rendering successful!
 
