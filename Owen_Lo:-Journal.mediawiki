@@ -141,3 +141,6 @@ docker run --rm -v ${PWD}:/work bcb420_wenloow:latest Rscript -e "rmarkdown::ren
 
 * Rendering successful!
 
+=== Conclusion and outlook===
+
+* Next: Run Container successfully from PowerShell
