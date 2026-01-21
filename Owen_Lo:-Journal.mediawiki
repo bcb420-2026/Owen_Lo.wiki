@@ -143,6 +143,42 @@ docker run --rm -v ${PWD}:/work bcb420_wenloow:latest Rscript -e "rmarkdown::ren
 
 * Rendering successful!
 
-=== Conclusion and outlook===
+=== Conclusion and Outlook ===
 
 * Next: Run Container successfully from PowerShell
+
+==1.2 Using RStudio Instance in BCB420 Container==
+
+; Objective
+: Run BCB420 docker container from PowerShell and use RStudio instance in container
+
+Time estimated: 30 min
+
+===Progress===
+
+; Running Docker container
+
+Container run using PowerShell command: 
+
+: docker run -e PASSWORD=changeit --rm -v ${PWD}:/home/rstudio/projects -p 8787:8787 risserlin/bcb420-base-image:winter2026
+
+docker ps shows that the container is running
+
+; Testing RStudio instance
+
+RStudio instance accessed via localhost:8787 in browser
+
+RNotebook created with code from 1.1
+
+Upon attempting to save notebook, gets: 
+: pandoc: /home/rstudio/projects/Docker_test_1.nb.html: withFile: permission denied (Permission denied)
+
+Container closed, run again with: 
+: docker run -e PASSWORD=changeit --rm -v ${PWD}:/home/rstudio/projects -p 8787:8787 --user root risserlin/bcb420-base-image:winter2026
+
+RStudio instance accessed again, new RNotebook created with code from 1.1 and successfully saved in home/rstudio/projects and knit. R HTML file and Firefox HTML Document appear in local directory and home/rstudio/projects in the container
+
+=== Conclusion and Outlook ===
+
+= 0. Insights =
+
