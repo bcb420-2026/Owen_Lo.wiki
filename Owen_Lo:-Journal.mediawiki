@@ -39,7 +39,22 @@ Describe ...
 
 <!-- END of template for one entry -->
 
-=1. Learning Docker= 
+= 2. Geo Exploration =
+
+== 2.1 Geo Exploration Exercises ==
+
+; Objective
+: Add GEO expression exercises bookdown to my repo and complete exercises 
+
+Time estimated: 3 h; taken ; date started: ; date completed:
+
+=== Progress ===
+
+; Pulling and rendering bookdown repo
+
+
+
+= 1. Learning Docker = 
 
 ==1.1. Running BCB420 Docker Container==
 
@@ -48,7 +63,7 @@ Describe ...
 
 Time estimated: 30 min; taken 1 h; date started: 2026-01-06; date completed: 2026-01-06
 
-===Progress===
+=== Progress ===
 
 ; Running BCB420 image
 
@@ -182,3 +197,6 @@ RStudio instance accessed again, new RNotebook created with code from 1.1 and su
 
 = 0. Insights =
 
+; 1.2
+
+Windows files have permissions that Linux containers can't write to. Including --user root parameter when running container is necessary to give permission
