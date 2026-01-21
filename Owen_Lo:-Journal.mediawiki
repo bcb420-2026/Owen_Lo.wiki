@@ -52,6 +52,21 @@ Time estimated: 3 h; taken ; date started: ; date completed:
 
 ; Pulling and rendering bookdown repo
 
+Bookdown repo added to Owen_Lo repo as a subtree with: 
+
+: git remote add external https://github.com/bcb420-2026/Exercise_Finding_Expression_data.git
+
+: git subtree add --prefix=in_class_exercises/using_geometadb external main --squash
+
+And pushed to remote repository.
+
+docker container run with /home/rstudio/projects in the container volume mapped to the in_class_exercises directory and working directory in the Rstudio console set to projects
+
+Attempt 1 to render using_geometadb
+; bookdown::render_book(".")
+Gets an Error. 
+
+Attempt again after setting the working directory to using_geometadb gets no Error. 
 
 
 = 1. Learning Docker = 
