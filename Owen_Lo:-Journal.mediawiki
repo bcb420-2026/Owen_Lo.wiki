@@ -50,7 +50,7 @@ Time estimated: 30 min; taken 1 h; date started: 2026-01-06; date completed: 202
 
 ===Progress===
 
-;Making Docker Image
+; Running BCB420 image
 
 attempt to run bcb420-2026 image in Windows PowerShell with command: 
 
@@ -71,6 +71,8 @@ Restarting PowerShell, docker images shows that bcb420-2026 image is in use
 In use means at least one container based on the image exists on the computer, not necessarily that one is running
 
 docker ps shows no containers running
+
+; Making Docker image
 
 * Dockerfile created containing code: 
 
