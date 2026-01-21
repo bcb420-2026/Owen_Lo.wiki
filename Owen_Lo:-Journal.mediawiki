@@ -152,7 +152,7 @@ docker run --rm -v ${PWD}:/work bcb420_wenloow:latest Rscript -e "rmarkdown::ren
 ; Objective
 : Run BCB420 docker container from PowerShell and use RStudio instance in container
 
-Time estimated: 30 min
+Time estimated: 30 min; taken 40 min; date started: 2026-01-21; date completed: 2026-01-21
 
 ===Progress===
 
