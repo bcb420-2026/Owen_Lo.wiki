@@ -66,10 +66,8 @@ Attempt 1 to render using_geometadb
 : bookdown::render_book(".")
 Gets an Error. 
 
-Attempt again after setting the working directory to using_geometadb gets no Error. 
+Attempt again after setting the working directory to using_geometadb gets no Error (but takes an hour and a half). 
 Clicking_geometadb/docs/index.html takes me to the rendered book in the browser.
-
-Changes pushed to remote repo.
 
 = 1. Learning Docker = 
 
