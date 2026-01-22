@@ -63,11 +63,13 @@ And pushed to remote repository.
 docker container run with /home/rstudio/projects in the container volume mapped to the in_class_exercises directory and working directory in the Rstudio console set to projects
 
 Attempt 1 to render using_geometadb
-; bookdown::render_book(".")
+: bookdown::render_book(".")
 Gets an Error. 
 
 Attempt again after setting the working directory to using_geometadb gets no Error. 
+Clicking_geometadb/docs/index.html takes me to the rendered book in the browser.
 
+Changes pushed to remote repo.
 
 = 1. Learning Docker = 
 
