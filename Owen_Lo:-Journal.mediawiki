@@ -13,6 +13,16 @@ __TOC__
 
 {{Vspace}}
 
+= Insights =
+
+; 1.2
+
+Windows files have permissions that Linux containers can't write to. Including --user root parameter when running container is necessary to give permission
+
+; 2.1
+
+
+
 <!-- BEGIN template for one entry -->
 == <my activity> ==
 
@@ -64,10 +74,78 @@ docker container run with /home/rstudio/projects in the container volume mapped 
 
 Attempt 1 to render using_geometadb
 : bookdown::render_book(".")
-Gets an Error. 
+gets an Error. 
 
 Attempt again after setting the working directory to using_geometadb gets no Error (but takes an hour and a half). 
 Clicking_geometadb/docs/index.html takes me to the rendered book in the browser.
+
+; GEOmetadb tutorial
+
+'''Chapter 3. Setting up GEOmetadb'''
+
+When the book was rendered it seems that the code inside of it was run. Results for code blocks are already rendered and files are installed.
+: file.info('GEOmetadb.sqlite')
+shows that the SQLite mirror of GEO metadata has already been downloaded.
+
+After connecting to the database with 
+: library(DBI)
+: library(RSQLite)
+: con <- dbConnect(SQLite(), 'GEOmetadb.sqlite')
+the expected tables and fields can be presented.
+
+'''Chapter 4. Exploring Platforms (GPL)'''
+
+```R
+num_platforms <- dbGetQuery(con, 'select count(*) as n from gpl')
+num_platforms
+```
+shows that there are 25880 platforms
+
+```R
+uniq_tech <- dbGetQuery(con, 'select distinct technology from gpl')
+NROW(uniq_tech)
+```
+shows that there are 18 distinct technologies used by the platforms.
+
+```R
+num_uniq_tech <- dbGetQuery(con, 'select technology, count(*) as Num_Platforms from gpl group by technology')
+# Quick plot
+library(ggplot2)
+plot_df <- subset(num_uniq_tech, !is.na(technology))
+ ggplot(plot_df, aes(x = technology, y = Num_Platforms)) +
+   geom_col() + coord_flip()
+```
+produces a bar plot showing the number of platforms employing each unique technology; high-throughput sequencing and in-situ oligonucleotide are the most used.
+
+Restricting to human,
+```R
+num_uniq_tech_human <- dbGetQuery(con, "select technology, count(*) as Num_Platforms from gpl where organism = 'Homo sapiens' group by technology order by Num_Platforms desc")
+num_uniq_tech_contain_human <- dbGetQuery(con, "select technology, count(*) as Num_Platforms from gpl where organism like '%Homo sapiens%' group by technology order by Num_Platforms desc")
+
+library(dplyr)
+
+uniq_tech_all <- bind_rows(
+  transform(num_uniq_tech_human, type = 'human only'),
+  transform(num_uniq_tech_contain_human, type = 'contains human'),
+  transform(num_uniq_tech, type = 'All species')
+)
+
+ggplot(uniq_tech_all, aes(technology, Num_Platforms, fill = type)) +
+  geom_col(position = 'dodge') + coord_flip() +
+  theme(legend.position = 'bottom') +
+  ggtitle('Platforms that contain human vs human only')
+```
+produces a plot that shows, for each unique technology, the number of platforms employing it that have all species data, that contain human data, and that have human only data. Although over 10,000 platforms use high-throughput sequencing, very few of them contain human data. 
+
+; Exercises: Inspect Specific GEO Series
+
+'''GSE201427'''
+# Expression  profiling by high throughput sequencing
+# Uses human pancreatic ductal adenocarcinoma cells
+# 8 samples with associated SRA data
+# 5 control samples, 3 treated with siRNA targeting splicing factor 3b subunit 1
+
+
 
 = 1. Learning Docker = 
 
@@ -210,8 +288,3 @@ RStudio instance accessed again, new RNotebook created with code from 1.1 and su
 
 === Conclusion and Outlook ===
 
-= 0. Insights =
-
-; 1.2
-
-Windows files have permissions that Linux containers can't write to. Including --user root parameter when running container is necessary to give permission
