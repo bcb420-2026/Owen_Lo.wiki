@@ -13,13 +13,8 @@ __TOC__
 
 {{Vspace}}
 
-= Insights =
 
-; 1.2
-
-Windows files have permissions that Linux containers can't write to. Including --user root parameter when running container is necessary to give permission
-
-; 2.1
+[[Owen_Lo:/Insights]]
 
 = 2. Geo Exploration =
 
