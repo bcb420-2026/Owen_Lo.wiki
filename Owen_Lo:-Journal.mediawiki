@@ -16,9 +16,9 @@ __TOC__
 
 [[Owen_Lo:/Insights]]
 
-= 2. Geo Exploration =
+= 2. GEO Exploration =
 
-== 2.1 Geo Exploration Exercises ==
+== 2.1 GEO Exploration Exercises ==
 
 ; Objective
 : Add GEO expression exercises bookdown to my repo and complete exercises 
