@@ -142,10 +142,28 @@ produces a plot that shows, for each unique technology, the number of platforms 
 '''GSE201427'''
 # Expression  profiling by high throughput sequencing
 # Uses human pancreatic ductal adenocarcinoma cells
-# 8 samples with associated SRA data
+# 8 samples with associated SRA total RNA data
 # 5 control samples, 3 treated with siRNA targeting splicing factor 3b subunit 1
 
+'''GSE166530'''
+# Expression profiling by high throughput sequencing
+# Uses human cells obtained by nasopharyngeal and oropharyngeal swabs from patients negative vs positive for COVID-19
+# 41 samples associated with SRA total RNA data
+# 5 negative control samples, 36 COVID-19 positive
 
+'''GSE162183'''
+# Expression profiling by high throughput sequencing
+# Uses skin cells from the lesion region of human psoriasis patients vs skin cells from a similar region from humans negative for psoriasis
+# 6 samples associated with SRA total RNA data
+# 3 healthy control samples, 3 positive for psoriasis
+
+'''GSE186458'''
+# Methylation profiling by high throughput sequencing
+# Uses human cells of 39 different types from healthy tissue samples
+# 253 samples associated with SRA genomic DNA data
+# All samples were from healthy tissue. There were o control and experimental groups, as no differential analysis was performed.
+
+5. I couldn't find any information about GSE264108 in the GEOmetadb my SQL database. 
 
 = 1. Learning Docker = 
 
