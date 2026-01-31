@@ -16,6 +16,29 @@ __TOC__
 = Insights =
 [[Owen_Lo:/Insights]]
 
+= 3. Assignment #1: Dataset Selection, Clean and Scoring =
+
+== 3.1 Dataset Selection ==
+
+; Objective
+: Select an interesting expression dataset suitable for use for the rest of the assignment and subsequent assignments. Looking for datasets that: 
+* have good coverage
+* are recent (not much older than 10y)
+* have sufficient numbers of replicates 
+* are collected under interesting conditions
+* contain at least 2 classes or conditions (to enable diff. expression calculation)
+* are mapped to unique human gene identifiers
+
+Time estimated: 6h; taken  
+
+: Time slots used: 
+* 2026-01-31 12:34 p.m. - 
+
+=== Progress ===
+; Browsing datasets with GEOmetadb
+
+
+
 = 2. GEO Exploration =
 
 == 2.1 GEO Exploration Exercises ==
