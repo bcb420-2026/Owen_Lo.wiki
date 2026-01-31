@@ -37,7 +37,66 @@ Time estimated: 6h; taken
 === Progress ===
 ; Browsing datasets with GEOmetadb
 
+Began with broad query to GEOmetadb for studies within the last 10 years on H. sapiens using high-throughput sequencing
+```R
+library(GEOmetadb)
+library(DBI)
+library(RSQLite)
 
+con <- dbConnect(SQLite(), "GEOmetadb.sqlite")
+
+broad_q <- paste(
+  "SELECT DISTINCT gse.title, gse.gse, gse.type, gse.summary, gpl.title, gpl.technology, gse.submission_date, gse.supplementary_file",
+  "FROM gse JOIN gse_gpl ON gse_gpl.gse = gse.gse",
+  "JOIN gpl ON gse_gpl.gpl = gpl.gpl",
+  "WHERE gse.submission_date > '2016-01-01' AND",
+  "gpl.organism LIKE '%Homo sapiens%' AND",
+  "gpl.technology LIKE '%high-throughput sequencing%'"
+)
+candidates <- dbGetQuery(con, broad_q)
+dim(candidates)
+```
+The response included 9863 series, too many. I narrowed it down further by filtering for series with supplementary files that seemed to contain counts, then used those filtered series to query the database for associated samples and sample sources. I filtered for series with at least 100 different samples and 10 different sample sources, ensuring a high number of replicates and extensive coverage.  
+
+```R
+series_of_interest <- candidates$gse[grep("count|cnt", candidates$supplementary_file, ignore.case = TRUE)]
+
+sample_source_q <- paste(
+  "SELECT DISTINCT gse.gse, gsm.source_name_ch1",
+  "FROM gse JOIN gse_gsm ON gse_gsm.gse = gse.gse",
+  "JOIN gsm ON gse_gsm.gsm = gsm.gsm",
+  "WHERE gse.gse IN (",
+  paste0("'", paste(series_of_interest, collapse = "','"), "'"),
+  ")"
+)
+soi_with_sources <- dbGetQuery(con, sample_source_q)
+
+samples_q <- paste(
+  "SELECT DISTINCT gse.gse, gsm.gsm",
+  "FROM gse JOIN gse_gsm ON gse_gsm.gse = gse.gse",
+  "JOIN gsm ON gse_gsm.gsm = gsm.gsm",
+  "WHERE gse.gse IN (",
+  paste0("'", paste(series_of_interest, collapse = "','"), "'"),
+  ")"
+)
+soi_with_gsm <- dbGetQuery(con, samples_q)
+
+many_sources <- soi_with_sources %>% 
+  group_by(gse) %>%
+  filter(n() >= 10) %>%
+  ungroup()
+series_many_sources <- unique(many_sources$gse)
+
+many_samples <- soi_with_gsm %>% 
+  group_by(gse) %>% 
+  filter(n() >= 100) %>% 
+  ungroup()
+series_many_samples <- unique(many_samples$gse)
+
+high_cov <- intersect(series_many_sources, series_many_samples)
+length(high_cov)
+```
+This gave me 13 series which I could check manually. 
 
 = 2. GEO Exploration =
 
