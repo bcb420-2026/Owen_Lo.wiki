@@ -29,10 +29,7 @@ __TOC__
 * contain at least 2 classes or conditions (to enable diff. expression calculation)
 * are mapped to unique human gene identifiers
 
-Time estimated: 6h; taken  
-
-: Time slots used: 
-* 2026-01-31 12:34 p.m. - 
+Time estimated: 6h; taken 9h; date started: 2026-01-31; date completed: 2026-02-01
 
 === Progress ===
 ; Browsing datasets with GEOmetadb
