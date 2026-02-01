@@ -37,7 +37,7 @@ Time estimated: 6h; taken
 === Progress ===
 ; Browsing datasets with GEOmetadb
 
-Began with broad query to GEOmetadb for studies within the last 10 years on H. sapiens using high-throughput sequencing
+Began with broad query to GEOmetadb for series within the last 10 years on H. sapiens using high-throughput sequencing, with filters to exclude gene atlases and single-cell datasets.
 ```R
 library(GEOmetadb)
 library(DBI)
@@ -51,14 +51,20 @@ broad_q <- paste(
   "JOIN gpl ON gse_gpl.gpl = gpl.gpl",
   "WHERE gse.submission_date > '2016-01-01' AND",
   "gpl.organism LIKE '%Homo sapiens%' AND",
-  "gpl.technology LIKE '%high-throughput sequencing%'"
+  "gpl.technology LIKE '%high-throughput sequencing%' AND",
+  "gse.summary NOT LIKE '%tumor%' AND",
+  "gse.title NOT LIKE '%atlas%' AND",
+  "gse.title NOT LIKE '%single-cell%'"
 )
 candidates <- dbGetQuery(con, broad_q)
 dim(candidates)
 ```
-The response included 9863 series, too many. I narrowed it down further by filtering for series with supplementary files that seemed to contain counts, then used those filtered series to query the database for associated samples and sample sources. I filtered for series with at least 100 different samples and 10 different sample sources, ensuring a high number of replicates and extensive coverage.  
+The response included 6407 series, too many to initially parse. 
 
+I narrowed it down further by filtering for series with supplementary files that seemed to contain counts, then used those filtered series to query the database for associated samples and sample sources. I filtered for datasets with between 50 and 70 different samples to ensure a high, but not unwieldy, number of replicates and at least 2 different sample sources to ensure that samples are taken from different experimental conditions.
 ```R
+library(dplyr)
+
 series_of_interest <- candidates$gse[grep("count|cnt", candidates$supplementary_file, ignore.case = TRUE)]
 
 sample_source_q <- paste(
@@ -83,7 +89,7 @@ soi_with_gsm <- dbGetQuery(con, samples_q)
 
 many_sources <- soi_with_sources %>% 
   group_by(gse) %>%
-  filter(n() >= 10) %>%
+  filter(n() >= 5) %>%
   ungroup()
 series_many_sources <- unique(many_sources$gse)
 
@@ -96,7 +102,10 @@ series_many_samples <- unique(many_samples$gse)
 high_cov <- intersect(series_many_sources, series_many_samples)
 length(high_cov)
 ```
-This gave me 13 series which I could check manually. 
+This gave me 49 series which I could browse manually, looking for datasets collected under interesting conditions and mapped to unique human gene identifiers.
+
+I identified the dataset GSE102983.
+
 
 = 2. GEO Exploration =
 
