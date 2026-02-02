@@ -101,7 +101,15 @@ length(high_cov)
 ```
 This gave me 49 series which I could browse manually, looking for datasets collected under interesting conditions and mapped to unique human gene identifiers.
 
-I identified the dataset GSE102983.
+I picked out series GSE110487, entitled ''Whole blood transcriptome analysis of Septic shock patients according to early therapy response''.
+In this study, transcriptome reads were taken of blood samples extracted from 17 septic shock patients who responded positively to early supportive hemodynamic therapy and 14 patients who responded negatively, at two time points after ICU admission. 
+
+The conditions in this dataset are interesting because both groups are afflicted by the same infection and both receive the same treatment, but differ in their response to the treatment. 
+
+=== Conclusion and Outlook ===
+When singling out items from a large database, it's useful to employ parsing heuristics, such as my specifications against inclusions of certain keywords within the titles and summaries of series to rule out many series with characteristics I wasn't interested in. Your filters do not necessarily have to be watertight if they help narrow your search down to items of interest.
+
+Now that I've chosen a dataset, I'll need to pull the data and begin gene identifier mapping.
 
 
 = 2. GEO Exploration =
