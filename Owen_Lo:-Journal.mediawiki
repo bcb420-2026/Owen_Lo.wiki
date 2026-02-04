@@ -16,6 +16,33 @@ __TOC__
 = Insights =
 [[Owen_Lo:/Insights]]
 
+= 6. Differential Expression
+
+== 6.1 Lecture Notes ==
+
+
+
+= 5. Normalization =
+
+== 5.1 Lecture Notes ==
+
+; Variation
+: T
+
+; Normalization by distribution
+Based on assumption that DE and non DE genes behave the same
+
+* Z-scored normalization assumes data is normally distributed
+* Quantile normalization forces distribution of each sample to be the same, most commonly used for microarray data
+
+; Specialised normalization for RNAseq
+* TMM
+* RLE
+
+Make sure data fits assumptions made by normalization method
+
+Normalization should NOT drastically change data
+
 = 4. Identifier Mapping =
 
 == 4.1 Identifier Mapping Tutorial ==
@@ -126,6 +153,16 @@ When singling out items from a large database, it's useful to employ parsing heu
 
 Now that I've chosen a dataset, I'll need to pull the data and begin gene identifier mapping.
 
+== 3.2 Cleaning Data and Mapping to Hugo Symbols ==
+
+; Objective 
+: Download the data associated with GSE110487, map genes to HUGO gene symbols and clean.
+
+Time estimated: 4h; taken ; date started: 2026-01-03; date completed: 
+
+=== Progress ===
+
+; 
 
 = 2. GEO Exploration =
 
