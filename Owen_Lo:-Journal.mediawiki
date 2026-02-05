@@ -161,8 +161,16 @@ Now that I've chosen a dataset, I'll need to pull the data and begin gene identi
 Time estimated: 4h; taken ; date started: 2026-01-03; date completed: 
 
 === Progress ===
+; Downloading data
 
-; 
+I used functions from the GEOquery package to fetch metadata associated with GSE110487 and its supplementary file. There is only one supplementary file associated with the series, a table of raw counts, so I wrote my script to check whether that file already exists locally before downloading it if it does not.
+
+Since the data is in .xslx format, I installed the readxl package and used it to read the data into a dataframe.
+
+; Mapping genes
+I made a biomaRt call to map the ensembl IDS in my dataset to hgnc symbols, caching my results in a .rds file so that the the call does not have to be repeated each time the code is run. 
+
+
 
 = 2. GEO Exploration =
 
