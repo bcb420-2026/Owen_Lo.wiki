@@ -169,7 +169,43 @@ Since the data is in .xslx format, I installed the readxl package and used it to
 
 ; Mapping genes
 I made a biomaRt call to map the ensembl IDS in my dataset to hgnc symbols, caching my results in a .rds file so that the the call does not have to be repeated each time the code is run. 
+```R
+library(biomaRt)
+library(dplyr)
 
+ensembl <- biomaRt::useMart("ensembl")
+ensembl <- biomaRt::useDataset("hsapiens_gene_ensembl", mart = ensembl)
+
+# store ensembl IDs from the data as a vector
+ensembl_ids <- raw_counts$Geneid
+
+# check if an ensmebl to hgnc conversion file exists already; if not, create one
+conversion_stash <- "ensembl_to_hgnc.rds"
+if (file.exists(conversion_stash)) {
+  ensembl_to_hgnc <- readRDS(conversion_stash)
+} else {
+  ensembl_to_hgnc <- biomaRt::getBM(attributes = c("ensembl_gene_id", "hgnc_symbol"),
+                         filters = c("ensembl_gene_id"),
+                         values = ensembl_ids,
+                         mart = ensembl)
+  saveRDS(ensembl_to_hgnc, conversion_stash)
+}
+
+# rename column in data for easy merging
+raw_counts <- dplyr::rename(raw_counts, ensembl_gene_id = Geneid)
+length(which(raw_counts$ensembl_gene_id %in% ensembl_to_hgnc$ensembl_gene_id))
+length(ensembl_ids)
+
+# merge conversion df with data and reorder columns
+raw_counts_annot <- dplyr::left_join(raw_counts_annot, ensembl_to_hgnc, by = "ensembl_gene_id")
+raw_counts_cols <- dplyr::setdiff(names(raw_counts), "ensembl_gene_id")
+raw_counts_annot <- raw_counts_annot[, c("ensembl_gene_id", "hgnc_symbol.x", "hgnc_symbol.y", raw_counts_cols)]
+
+
+dim(raw_counts_annot)
+knitr::kable(raw_counts_annot[1:5, 1:10], format = "html", align = "c")
+```
+At first, I tried a left join to merge the conversion information into the main counts, but I discovered that 
 
 
 = 2. GEO Exploration =
