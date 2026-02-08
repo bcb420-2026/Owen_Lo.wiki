@@ -143,7 +143,7 @@ length(high_cov)
 ```
 This gave me 49 series which I could browse manually, looking for datasets collected under interesting conditions and mapped to unique human gene identifiers.
 
-I picked out series GSE110487, entitled ''Whole blood transcriptome analysis of Septic shock patients according to early therapy response''.
+I picked out series GSE110487, published Dec 03 2018, entitled ''Whole blood transcriptome analysis of Septic shock patients according to early therapy response''.
 In this study, transcriptome reads were taken of blood samples extracted from 17 septic shock patients who responded positively to early supportive hemodynamic therapy and 14 patients who responded negatively, at two time points after ICU admission. 
 
 The conditions in this dataset are interesting because both groups are afflicted by the same infection and both receive the same treatment, but differ in their response to the treatment. 
@@ -163,50 +163,23 @@ Time estimated: 4h; taken ; date started: 2026-01-03; date completed:
 === Progress ===
 ; Downloading data
 
-I used functions from the GEOquery package to fetch metadata associated with GSE110487 and its supplementary file. There is only one supplementary file associated with the series, a table of raw counts, so I wrote my script to check whether that file already exists locally before downloading it if it does not.
+I started off by fetching metadata associated with GSE110487 and its supplementary file. There is only one supplementary file associated with the series, a table of raw counts, so I wrote my script to check whether that file already exists locally before downloading it if it does not.
 
-Since the data is in .xslx format, I installed the readxl package and used it to read the data into a dataframe.
+The data uses ENSG identifiers, so those should map without too much trouble to hgnc symbols.
+
+The sample names in the raw counts file are not coded according to treatment response, so I extracted the title and source attribute for all the GSM identifiers in the series and put that information in a dataframe.
 
 ; Mapping genes
-I made a biomaRt call to map the ensembl IDS in my dataset to hgnc symbols, caching my results in a .rds file so that the the call does not have to be repeated each time the code is run. 
-```R
-library(biomaRt)
-library(dplyr)
+After mapping ENSG IDs to HGNC symbols, there were 1980 rows without HGNC symbols, 17455 rows that share an HGNC symbol with at least one other row, and two rows that share an ENSG ID. 
 
-ensembl <- biomaRt::useMart("ensembl")
-ensembl <- biomaRt::useDataset("hsapiens_gene_ensembl", mart = ensembl)
+I tried again using an ensembl version from close to the date of my data, and got 875 rows without HGNC symbols, 20206 rows sharing HGNC symbols and 8 rows sharing ENSG IDs. It's good to have less unmapped rows, but the number of cases of multiple ENSG IDs mapping to the same HGNC symbol is even more problematic. Since these are a significant proportion of the data, they'll need to be dealt with sensibly.
 
-# store ensembl IDs from the data as a vector
-ensembl_ids <- raw_counts$Geneid
+Turns out that I was incorrectly filtering for unmapped rows. I was only fitering rows where there was no hgnc_symbol value, but I needed to also filter rows where the hgnc_symbol value was the empty string. So there are 20178 unmapped rows, 28 rows sharing HGNC symbols and 8 rows sharing ENSG IDs. 
 
-# check if an ensmebl to hgnc conversion file exists already; if not, create one
-conversion_stash <- "ensembl_to_hgnc.rds"
-if (file.exists(conversion_stash)) {
-  ensembl_to_hgnc <- readRDS(conversion_stash)
-} else {
-  ensembl_to_hgnc <- biomaRt::getBM(attributes = c("ensembl_gene_id", "hgnc_symbol"),
-                         filters = c("ensembl_gene_id"),
-                         values = ensembl_ids,
-                         mart = ensembl)
-  saveRDS(ensembl_to_hgnc, conversion_stash)
-}
+; Cleaning data
 
-# rename column in data for easy merging
-raw_counts <- dplyr::rename(raw_counts, ensembl_gene_id = Geneid)
-length(which(raw_counts$ensembl_gene_id %in% ensembl_to_hgnc$ensembl_gene_id))
-length(ensembl_ids)
-
-# merge conversion df with data and reorder columns
-raw_counts_annot <- dplyr::left_join(raw_counts_annot, ensembl_to_hgnc, by = "ensembl_gene_id")
-raw_counts_cols <- dplyr::setdiff(names(raw_counts), "ensembl_gene_id")
-raw_counts_annot <- raw_counts_annot[, c("ensembl_gene_id", "hgnc_symbol.x", "hgnc_symbol.y", raw_counts_cols)]
-
-
-dim(raw_counts_annot)
-knitr::kable(raw_counts_annot[1:5, 1:10], format = "html", align = "c")
-```
-At first, I tried a left join to merge the conversion information into the main counts, but I discovered that 
-
+Want to proceed with the DESeq2 package, so need to convert data to DESeqDataSet format. DESeqDataSetFromMatrix requires a matrix of counts and a dataframe with column metadata. 
+The count matrix can be taken from the raw_counts_by_hgnc dataframe, and the sample_conditions dataframe I made to contain sample metadata earlier can be used as the dataframe if I use the sample column as the rownames instead of the GSM identifiers. 
 
 = 2. GEO Exploration =
 
