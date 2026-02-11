@@ -207,6 +207,7 @@ I've determined that the quality of the data is quite constant across sample gro
 Time estimated: 3h; taken: 2h; date started: 2026-01-09; date completed: 2026-01-09
 
 === Progress ===
+=== Progress ===
 ; Normalization
 
 The study identifies most genes as not being differentially expressed, so RLE normalization should be good for this data. 
@@ -221,14 +222,44 @@ I'll use edgeR's function for generating MDS plots from SummarizedExperiment obj
 
 I created two SummarizedExperiment objects from my sample data and my un-normalized and normalized count data, respectively, and created MDS plots of each of them with edgeR. The plot created with the un-normalized data and the plot created with the normalized data are nearly identical. 
 
-Since sample distances didn't change much with normalization, biological variation probably has a much stronger effect than technical variation in the data. 
+The clustering of samples in the same response group or time point is noticeable, although not greatly pronounced. Does that suggest there won't be huge differences in expression? Not sure right now how to visualize based on both response and time at once.
 
+After changing my model design to be based on the interaction of response and time point, I was able to colour code the plot based on which combined response and time group the samples belonged to and observe that samples clustered according to their set of both conditions.
+
+=== Conclusion and Outlook ===
+Normalization, and the characteristics of the data before and after normalization, helped evaluate the data's consistency. Since sample distances didn't change much with normalization, biological variation probably has a much stronger effect than technical variation in the data. 
+
+Next, I'll assay for differential expression between my sample groups.
 
 == 3.4 Differential Gene Expression ==
 ; Objective
-: Finalize model design, and assess and visualize differential gene expression
+: Assess and visualize differential gene expression
 
 Time estimated: 4h, taken: ; date started: 2026-01-09; date completed: 
+
+=== Progress ===
+
+; Calculating differential expression
+
+I've run DESeq's DE calculation on my data, but it seems like I can only get DE between the two response groups, or between the two time groups, not between combinations of response and time groups. 
+
+I think it's an issue with my model design: response + time_point only gives the effect of response group averaged across time points or of time points averaged across response.
+
+; Changing model and recalculating differential expression
+
+I've gone back to the start of the workbook and added a column to my sample metadata produced by the interaction of response and time_point, so each sample maps to a combination of both conditions. I'll use that interaction column as my model design so that I can compare between different combination groups. 
+
+After calculating DE again, I can look at DE results between any two combinations of response and time point.
+
+DESeq gives Wald test p-values and FDR corrected p-values for the genes. I don't really see a reason to use the Wald p-vals, the adjusted ones are gonna be way more accurate for RNA seq. I'll take adjusted p-value < 0.05 as my threshold for DE genes.
+
+There are no DE genes between responder and non-responder groups at time point 2, 67 DE genes between responder and non-responder groups at time point 2, 846 DE genes between time point 1 and 2 in non-responders, and 1613 DE genes between time point 1 and 2 in responders. 
+
+I'll focus on the difference between responder and non-responder groups at time point 2, since I'm interested in how the two patient groups' epigenetic responses differ. Since there were no significantly DE genes at time point 1, analyzing the DE genes at time point 2 will tell me which genes were regulated differently between responders and non-responders over the 48 hours between the time points as a result of the same conditions. 
+
+; Visualizing differential expression
+
+I'll make a volcano plot of the genes based on DE in R vs NR at T2, and I'll make a heatmap of the top DE hits for R vs NR at T2.
 
 
 == 3.5 Notebook Presentation ==
