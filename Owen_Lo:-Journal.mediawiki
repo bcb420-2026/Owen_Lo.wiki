@@ -62,7 +62,7 @@ Time estimated: 2h; taken ; date started 2026-02-03; date completed
 
 == R notebook ==
 
-[A1_Owen_Lo](../../blob/main/A1_Owen_Lo.Rmd)
+[A1_Owen_Lo](https://github.com/bcb420-2026/Owen_Lo/blob/main/A1_Owen_Lo.Rmd)
 
 == 3.1 Dataset Selection ==
 
