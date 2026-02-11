@@ -60,6 +60,10 @@ Time estimated: 2h; taken ; date started 2026-02-03; date completed
 
 = 3. Assignment #1: Dataset Selection, Clean and Scoring =
 
+== R notebook ==
+
+[A1_Owen_Lo](A1_Owen_Lo.html)
+
 == 3.1 Dataset Selection ==
 
 ; Objective
@@ -207,7 +211,6 @@ I've determined that the quality of the data is quite constant across sample gro
 Time estimated: 3h; taken: 2h; date started: 2026-01-09; date completed: 2026-01-09
 
 === Progress ===
-=== Progress ===
 ; Normalization
 
 The study identifies most genes as not being differentially expressed, so RLE normalization should be good for this data. 
@@ -261,12 +264,15 @@ I'll focus on the difference between responder and non-responder groups at time 
 
 I'll make a volcano plot of the genes based on DE in R vs NR at T2, and I'll make a heatmap of the top DE hits for R vs NR at T2.
 
+I annotated the samples in the heatmap according to combination of response and time groups, I thought it would be confusing to have annotations for both response and time separately.
 
-== 3.5 Notebook Presentation ==
-; Objective
-: Format notebook, append references, and produce a presentable html product
+In the heatmap, R and NR samples are mutually separate at T2, but not T1, and T1 and T2 are mutually separate for R, but not NR. This is as expected, since the genes being plotted are differentially expressed between R and NR at T2, while no genes are differentially expressed between R and NR at T1, meaning they're genes that change in expression from T1 to T2, and change differentially between R and NR groups. The fact that R samples cluster apart from each other at T1 and T2, but not NR samples, indicates that many of the changes in expression that occur over time as a result of hemodynamic therapy and differentiate responders and non-responders occur in responders, which checks out with intuition on the effects of the treatment.
 
-Time estimated: 4h; taken: date started: 2026-01-09; date completed: 
+=== Conclusion and Outlook ===
+
+There are no significant differences in gene expression between patients who respond to hemodynamic therapy and patients who do not before the treatment is applied, but after the treatment is applied, responders seem to experience greater regulatory effects, and undergo greater changes in gene expression than non non-responders. 
+
+To elaborate on these observation, it would be useful to compare sets of genes that are differentially expressed between T1 and T2 in responders and between T1 and T2 in non-responders. Are the genes that undergo expression changes in non-responders a subset of those that undergo expression changes in responders? Or are they largely disparate? Or are they the same, but downregulated rather than upregulated or vice versa?
 
 = 2. GEO Exploration =
 
