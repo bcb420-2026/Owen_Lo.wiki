@@ -16,10 +16,7 @@ __TOC__
 = Insights =
 [[Owen_Lo:/Insights]]
 
-= 6. Differential Expression
-
-== 6.1 Lecture Notes ==
-
+[[Owen_Lo:/Journal/Annotation_Sources]]
 
 
 = 5. Normalization =
