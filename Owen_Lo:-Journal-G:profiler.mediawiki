@@ -1,0 +1,18 @@
+= G:profiler =
+
+; Objective 
+: Run a g:profiler enrichment analysis on the example list of genes and analyze results
+
+Time expected: 2h; taken ; date started: 2026-03-07; date completed:
+
+== Enrichment analysis ==
+
+
+== Interpretation ==
+
+; Questions 
+
+# What is the top term returned in each data source?
+## Reactome: 
+
+# 
