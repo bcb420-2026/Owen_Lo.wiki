@@ -20,7 +20,7 @@ __TOC__
 
 [[Owen_Lo:/Journal/G:profiler]]
 
-= 7. Assignment 2: Data Set Pathway and Network Analysis
+= 7. Assignment 2: Data Set Pathway and Network Analysis =
 
 [[Owen_Lo:/Journal/Assignment_2]]
 
