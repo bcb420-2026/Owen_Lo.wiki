@@ -6,32 +6,29 @@
 Time expected: 2h; taken ; date started: 2026-03-07; date completed:
 
 == Interpreting analysis ==
-
-; Questions 
-
-# What is the top term returned in each data source?
+; What is the top term returned in each data source?
 * Reactome: REAC:R-HSA-168256, Immune System
 * GO biological processes: GO:0002376, immune system process
 * Wiki pathways: WP:WP3945, TYROBP causal network in microglia
 
-# How many genes are in each of the above genesets returned?
+; How many genes are in each of the above genesets returned?
 * REAC:R-HSA-168256: 2085 genes
 * GO:0002376: 2871 genes
 * WP:WP3945: 60 genes
 
-# How many genes from our query are found in the above genesets?
+; How many genes from our query are found in the above genesets?
 * REAC:R-HSA-168256: 291 genes
 * GO:0002376: 217 genes
 * WP:WP3945: 27 genes
 
-# Change g:profiler settings so that you limit the size of the returned genesets. Make sure the returned genesets are between 5 and 200 genes in size. Did that change the results?
-Limiting the size of the genesets changed the top terms from the Reactome and GO BP annotation sets. The new top terms are:
+; Change g:profiler settings so that you limit the size of the returned genesets. Make sure the returned genesets are between 5 and 200 genes in size. Did that change the results?
+: Limiting the size of the genesets changed the top terms from the Reactome and GO BP annotation sets. The new top terms are:
 * Reactome: REAC:R-HSA-198933, Immunoregulatory interactions between a Lymphoid and a non-Lymphoid cell
 * GO BP: GO:0019882, antigen processing and presentation
 
-# Which of the 4 ovarian cancer expression subtypes do you think this list represents?
-The list likely represents the immunoreactive expression subtype of ovarian cancer, since the list's top genesets from all the sources are associated with immune function. 
+; Which of the 4 ovarian cancer expression subtypes do you think this list represents?
+: The list likely represents the immunoreactive expression subtype of ovarian cancer, since the list's top genesets from all the sources are associated with immune function. 
 
-# Bonus: The top gene returned for this comparison is TFEC (ensembl gene id:ENSG00000105967). Is it found annotated in any of the pathways returned by g:profiler for our query? What terms is it associated with it g:profiler?
+; Bonus: The top gene returned for this comparison is TFEC (ensembl gene id:ENSG00000105967). Is it found annotated in any of the pathways returned by : g:profiler for our query? What terms is it associated with it g:profiler?
 TFEC is annotated in four of the pathways from the GO BP dataset returned by g:profiler for the query. The terms it's associated with are GO:0050896 response to stimulus, GO: 0006950 response to stress, GO:0051716 cellular response to stimulus, and GO:0048518 positive regulation of biological process. 
 
