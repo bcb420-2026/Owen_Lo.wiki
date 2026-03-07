@@ -1,14 +1,11 @@
 = G:profiler =
 
 ; Objective 
-: Run a g:profiler enrichment analysis on the example list of genes and analyze results
+: Run a g:profiler enrichment analysis on the example list of genes using Benjamini-Hochberg multiple hypothesis testing, and using Reactome, GO biological process, and Wiki pathways as sources, and analyze results
 
 Time expected: 2h; taken ; date started: 2026-03-07; date completed:
 
-== Enrichment analysis ==
-
-
-== Interpretation ==
+== Interpreting analysis ==
 
 ; Questions 
 
