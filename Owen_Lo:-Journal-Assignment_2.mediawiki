@@ -7,3 +7,11 @@ __TOC__
 
 Time expected: 11h; taken ; date started: 2026-03-04; date completed: 
 
+== Introduction and Assignment 1 overview ==
+
+; Getting A1 data
+I need to ensure my DE genes and ENSG ID annotation results from the Assignment 1 notebook are available for use in the Assignment 2 notebook. The best way to do this seems to be to include the A1 notebook as a child in the A2 notebook. It looks like that displays the entire A1 notebook on compilation wherever I insert the code. Kind of messy, but I'll keep it that way for now.
+
+== Thresholded ORA ==
+
+
