@@ -16,6 +16,10 @@ __TOC__
 = Insights =
 [[Owen_Lo:/Insights]]
 
+= 8. G:profiler =
+
+[[Owen_Lo:/Journal/G:profiler]]
+
 = 7. Assignment 2: Data Set Pathway and Network Analysis
 
 [[Owen_Lo:/Journal/Assignment_2]]
