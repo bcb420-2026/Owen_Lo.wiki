@@ -3,7 +3,7 @@
 ; Objective 
 : Run a g:profiler enrichment analysis on the example list of genes using Benjamini-Hochberg multiple hypothesis testing, and using Reactome, GO biological process, and Wiki pathways as sources, and analyze results
 
-Time expected: 2h; taken ; date started: 2026-03-07; date completed:
+Time expected: 2h; taken 1.5h; date started: 2026-03-07; date completed: 2026-03-07
 
 == Interpreting analysis ==
 ; What is the top term returned in each data source?
