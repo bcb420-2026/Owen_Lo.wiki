@@ -14,4 +14,19 @@ I need to ensure my DE genes and ENSG ID annotation results from the Assignment 
 
 == Thresholded ORA ==
 
+I'll take the significantly differentially expressed genes identified in A1, convert to dataframe format, and rank them by significance just because. I'll use the g:profiler's enrichment analysis GOST, which uses a a Fisher's exact test. I'll use g:profiler's SCS algorithm for multiple hypothesis testing, since it specifically considers geneset structure. I'll try getting annotations from GO biological process, Reactome, KEGG and Wiki pathways. Can't figure out how to find which versions of annotation sources gprofiler is using.
+
+I got 20 genesets, 19 of which are from GO biological process and 1 of which is from wiki pathways. In that case, I'll just use the GO BP annotations. 13 of the 19 GO genesets are inferred from electronic annotation, so I'll make a note that those are less robust. The manually annotated genesets are: "GO:0050854" "GO:0050851" "GO:0050852" "GO:0050856" "GO:0002429" "GO:0007169".
+
+I tried to use WebGestalt to perform the ORA to see if I can get more genesets, but I'm having issues with the input formatting.
+
+The best solution seems to be to download and use the Bader lab genesets. Created a gmt file with all pathway genesets and electronic annotations excluded, and performed ORA using that. Got 9 manually annotated genesets, all from GO. This is better than using the built-in parameters, so I'll keep these results. Annotation data is then from 2026-03-02
+
+== Non-thresholded GSEA ==
+GSEA implementations seem to differ from package to package, and none are officially recognized by the original GSEA. Frankly not sure whether I'm allowed to use other implementations, so I'll go with the command line usage of the original GSEA algorithm.
+
+I set everything up and ran GSEA, but got an error. Could it be the hyphen in the file path to the jar? It could not; fixed the file path but still get an error. It might be non-ASCII characters in the gmt; Running:
+: grep --color='auto' -P -n "[^\x00-\x7F]" "Human_GOBP_AllPathways_noPFOCR_no_GO_iea_March_02_2026_symbol.gmt" | head
+Gets some lines with greek characters and weird hyphens. I'll try adding a script to clean up non-ASCII characters in the gmt file before uploading. Not the problem either; still got an error. The issue could be duplicate genesets in the file: GSEA documentation specifies that duplicate or near-duplicate gene sets can be problematic. I'll try removing duplicate lines in the gmt. GSEA finally ran.
+ 
 
