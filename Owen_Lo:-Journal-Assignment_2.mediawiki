@@ -12,6 +12,8 @@ Time expected: 11h; taken ; date started: 2026-03-04; date completed:
 ; Getting A1 data
 I need to ensure my DE genes and ENSG ID annotation results from the Assignment 1 notebook are available for use in the Assignment 2 notebook. The best way to do this seems to be to include the A1 notebook as a child in the A2 notebook. It looks like that displays the entire A1 notebook on compilation wherever I insert the code. Kind of messy, but I'll keep it that way for now.
 
+Alright, I've decided I'll just include all A1 code in a collapsed code block in the introduction. 
+
 == Thresholded ORA ==
 
 I'll take the significantly differentially expressed genes identified in A1, convert to dataframe format, and rank them by significance just because. I'll use the g:profiler's enrichment analysis GOST, which uses a a Fisher's exact test. I'll use g:profiler's SCS algorithm for multiple hypothesis testing, since it specifically considers geneset structure. I'll try getting annotations from GO biological process, Reactome, KEGG and Wiki pathways. Can't figure out how to find which versions of annotation sources gprofiler is using.
@@ -22,7 +24,18 @@ I tried to use WebGestalt to perform the ORA to see if I can get more genesets, 
 
 The best solution seems to be to download and use the Bader lab genesets. Created a gmt file with all pathway genesets and electronic annotations excluded, and performed ORA using that. Got 9 manually annotated genesets, all from GO. This is better than using the built-in parameters, so I'll keep these results. Annotation data is then from 2026-03-02.
 
-Running ORA with just upregulated genes results found no significantly enriched genesets. Running ORA with just downregulated genes found six significantly enriched genesets. 
+Running ORA with just upregulated genes results found five significantly enriched genesets. Running ORA with just downregulated genes also found five significantly enriched genesets. There are no shared terms between these sets of results, and they overlap partially, but not fully, with the results from the full list of DE genes. I'll display results for all ORAs in a table to show where they do and don't overlap. 
+
+Most likely, the terms shared between DE gene analysis and either R+/R- gene analysis are especially significant; smaller size of the separate R+/R- gene lists filtered out more dissolute signal from big, general genesets like 'regulation of biological process'. 
+
+All enriched terms have to do with regulation. The more specific terms shared between DE and either R+/R- (which are also all the terms enriched in DE with size < 1000) are:
+* regulation of T cell receptor signaling pathway (enriched in R-)
+* regulation of antigen receptor-mediated signaling pathway (enriched in R-)
+* negative regulation of cell migration (R+)
+* negative regulation of cell motility (R+)
+* negative regulation of locomotion (R+)
+* regulation of immune response (R-)
+The terms related to immune response make perfect sense but the terms related to locomotion don't really align with anything in the paper. I'll see if I can find anything else.
 
 == Non-thresholded GSEA ==
 GSEA implementations seem to differ from package to package, and none are officially recognized by the original GSEA. Frankly not sure whether I'm allowed to use other implementationsn for this assignment, so I'll go with the command line usage of the original GSEA algorithm.
