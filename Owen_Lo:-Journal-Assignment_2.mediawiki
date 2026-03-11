@@ -1,5 +1,7 @@
 = Assignment 2: Data Set Pathway and Network Analysis =
 
+<a href="https://github.com/bcb420-2026/Owen_Lo/blob/main/A2_Owen_Lo.Rmd">A2_Owen_Lo</a>
+
 __TOC__
 
 ; Objective
