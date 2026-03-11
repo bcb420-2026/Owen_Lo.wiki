@@ -49,5 +49,7 @@ I'll visualize enrichment results in Cytoscape to get an idea of the data.
 
 == Cytoscape visualisation ==
 
+
 I loaded GSEA results into cytoscape and got a network of 367 nodes and 3746 edges with FDR-corrected q-value < 0.05 and edge similarity > 0.375.
+I decreased q-value threshold to 0.01 like they do in Reimand et al.'s walkthrough, but got almost no enriched terms in my R+ genes. I'll instead set q-value < 0.03. I get 
 
