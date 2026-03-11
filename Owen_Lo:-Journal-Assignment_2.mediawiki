@@ -5,7 +5,7 @@ __TOC__
 ; Objective
 : Perform pathway analysis with the data from Assignment 1, summarize and visualize results.
 
-Time expected: 11h; taken ; date started: 2026-03-04; date completed: 
+Time expected: 11h; taken 19h; date started: 2026-03-04; date completed: 2926-03-11
 
 == Introduction and Assignment 1 overview ==
 
@@ -13,6 +13,8 @@ Time expected: 11h; taken ; date started: 2026-03-04; date completed:
 I need to ensure my DE genes and ENSG ID annotation results from the Assignment 1 notebook are available for use in the Assignment 2 notebook. The best way to do this seems to be to include the A1 notebook as a child in the A2 notebook. It looks like that displays the entire A1 notebook on compilation wherever I insert the code. Kind of messy, but I'll keep it that way for now.
 
 Alright, I've decided I'll just include all A1 code in a collapsed code block in the introduction. 
+
+I've finished and I'm trying to knit my notebook but it refuses to hide the code chunk output. Changed the order of the chunk options and now it's hiding output and code even though I set echo = TRUE. It's also stopped showing output for my later code. I have no idea what's going on. I am convinced rnotebooks just do not work sometimes. I tried removing all chunk options and it's not printing output, it's completely random. I tried adding back options to hide results, figures, messages and warnings and it's started showing them again. Setting include=FALSE and hiding the assignment 1 code chunk altogether seems to work. I wanted to include it but don't think I can figure this out in time. 
 
 == Thresholded ORA ==
 
@@ -51,5 +53,5 @@ I'll visualize enrichment results in Cytoscape to get an idea of the data.
 
 
 I loaded GSEA results into cytoscape and got a network of 367 nodes and 3746 edges with FDR-corrected q-value < 0.05 and edge similarity > 0.375.
-I decreased q-value threshold to 0.01 like they do in Reimand et al.'s walkthrough, but got almost no enriched terms in my R+ genes. I'll instead set q-value < 0.03. I get 
+I decreased q-value threshold to 0.01 like they do in Reimand et al.'s walkthrough, but got almost no enriched terms in my R+ genes. I'll instead set q-value < 0.03. I get 249 nodes and 2547 edges that way.
 
