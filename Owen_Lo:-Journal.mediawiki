@@ -16,6 +16,9 @@ __TOC__
 = Insights =
 [[Owen_Lo:/Insights]]
 
+= 9. GSEA =
+[[Owen_Lo:/Journal/GSEA]]
+
 = 8. G:profiler =
 
 [[Owen_Lo:/Journal/G:profiler]]
