@@ -16,8 +16,11 @@ __TOC__
 = Insights =
 [[Owen_Lo:/Insights]]
 
-= 9. GSEA =
+= 10. GSEA =
 [[Owen_Lo:/Journal/GSEA]]
+
+= 9. Assignment 3: Presentation of Pathway and Network Analysis Results =
+[[Owen_Lo:/Journal/Assignment_3]]
 
 = 8. G:profiler =
 
