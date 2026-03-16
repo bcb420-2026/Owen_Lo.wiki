@@ -1,1 +1,10 @@
 = Presentation of pathway and network analysis results =
+
+__TOC__
+
+; Objective 
+: Create a 5-7 minute presentation summarizing non-thresholded pathway analysis results from Assignments 1 and 2. 
+
+Time expected: 6h ; taken ; date started: 2026-03-14; date completed: 
+
+== Designing slides ==
