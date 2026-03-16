@@ -8,3 +8,6 @@ __TOC__
 Time expected: 6h ; taken ; date started: 2026-03-14; date completed: 
 
 == Designing slides ==
+Was thinking about making html slides but now is not the time to learn a new skill. PowerPoint it is. 
+
+One title slide, one background slide, one slide summarizing normalization, DE analysis and thresholded ORA, one slide for GSEA methods, one slide for results (cytoscape figs), two slides for interpretation (comparison with thresholded ORA results and with literature) makes seven. Then I can potentially add one more if I so choose. 
