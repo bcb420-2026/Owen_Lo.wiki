@@ -1,8 +1,0 @@
-== 2. GEO Exploration ==
-
-
-== 1. Learning Docker ==
-
-Windows files have permissions that Linux containers can't write to. Including --user root parameter when running container is necessary to give permission
-
-
