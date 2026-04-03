@@ -1,6 +1,6 @@
-= 6. Annotation Sources =
+= Annotation Sources =
 
-== 6.1 Finding an Annotation Data Set ==
+== 5.1 Finding an Annotation Data Set ==
 ; Objective
 : Choose an annotation data set for human genes and find out information about it
 
