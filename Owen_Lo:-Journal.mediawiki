@@ -16,44 +16,28 @@ __TOC__
 = Insights =
 [[Owen_Lo:/Insights]]
 
-= 10. GSEA =
+= 9. GSEA =
 [[Owen_Lo:/Journal/GSEA]]
 
-= 9. Assignment 3: Presentation of Pathway and Network Analysis Results =
+= 8. Assignment 3: Presentation of Pathway and Network Analysis Results =
 [[Owen_Lo:/Journal/Assignment_3]]
 
-= 8. G:profiler =
+= 7. G:profiler =
 
 [[Owen_Lo:/Journal/G:profiler]]
 
-= 7. Assignment 2: Data Set Pathway and Network Analysis =
+= 6. Assignment 2: Data Set Pathway and Network Analysis =
 
 [[Owen_Lo:/Journal/Assignment_2]]
 
-= 6. Annotation Sources =
+= 5. Annotation Sources =
 
 [[Owen_Lo:/Journal/Annotation_Sources]]
 
 
-= 5. Normalization =
+= 4. Normalization =
 
 [[Owen_Lo:/Journal/Normalization]]
-
-
-= 4. Identifier Mapping =
-
-== 4.1 Identifier Mapping Tutorial ==
-
-; Objective 
-: Read through identifier mapping tutorial and complete exercises 
-
-Time estimated: 2h; taken ; date started 2026-02-03; date completed 
-
-=== Progress ===
-; Identifier Mapping Exercises
-
-
-
 
 = 3. Assignment #1: Dataset Selection, Clean and Scoring =
 
