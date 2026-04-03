@@ -1,0 +1,139 @@
+= Docker =
+
+==1.1. Running BCB420 Docker Container==
+
+; Objective
+: Download and run the bcb420-2026 Docker image
+
+Time estimated: 30 min; taken 1 h; date started: 2026-01-06; date completed: 2026-01-06
+
+=== Progress ===
+
+; Running BCB420 image
+
+attempt to run bcb420-2026 image in Windows PowerShell with command: 
+
+docker run -e PASSWORD=changeit  -v "${PWD}":/home/rstudio/projects -p 8787:8787 risserlin/bcb420-base-image:winter2026
+
+gets docker: invalid reference format
+
+attempt two with:
+
+docker run -e PASSWORD=changeit  -v "${PWD}:\Users\owenl\Downloads" -p 8787:8787 risserlin/bcb420-base-image:winter2026
+
+stalls after: [services.d] done.
+
+Success pulling and running bcb420-2026 with docker GUI
+
+Restarting PowerShell, docker images shows that bcb420-2026 image is in use
+
+In use means at least one container based on the image exists on the computer, not necessarily that one is running
+
+docker ps shows no containers running
+
+; Making Docker image
+
+* Dockerfile created containing code: 
+
+FROM risserlin/bcb420-base-image:winter2026
+
+RUN R -e "install.packages('pheatmap'); BiocManager::install(c('DESeq2', 'enrichplot'), update=FALSE)"
+
+* Image built with:
+
+docker build -t bcb420_wenloow .
+
+* docker images now shows both the original bcb420 image and bcb420_wenloow:latest
+
+docker run bcb420_wenloow:latest
+
+* docker images now shows both images in use
+
+;Writing Rnotebook
+
+: R code below
+
+```R
+library(DESeq2)
+
+set.seed(584)
+
+# 5 by 10 matrix of random integers between 100 and 10000 simulating gene expression counts
+n_genes = 5
+n_samples = 10
+x_matrix <- matrix(
+  sample(100:10000, n_genes * n_samples, replace = TRUE),
+  nrow = n_genes,
+  ncol = n_samples
+)
+
+# defining row and column names
+rownames(x_matrix) <- c("gene1", "gene2", "gene3", "gene4", "gene5")
+colnames(x_matrix) <- c(paste0("cond", 1:5), paste0("ctrl", 1:5))
+
+# separate condition and control columns
+coldata <- data.frame(
+  condition = factor(rep(c("cond", "ctrl"), each = 5)),
+  row.names = colnames(x_matrix)
+)
+
+# create a DEseq data set
+dds <- DESeqDataSetFromMatrix(
+  countData = x_matrix,
+  colData = coldata,
+  design = ~ condition
+)
+
+dds <- estimateSizeFactors(dds)
+norm_counts <- counts(dds, normalized = TRUE)
+
+# calculate fold changes using gene means of deseq normalized expression data under condition and control
+condition_mean <- rowMeans(norm_counts[, 1:5])
+control_mean <- rowMeans(norm_counts[, 6:10])
+fold_change <- condition_mean / control_mean
+
+data.frame(gene = rownames(x_matrix),
+           fc = fold_change)
+```
+
+* Notebook run in bcb420_wenloow:latest container using:
+
+docker run --rm -v ${PWD}:/work bcb420_wenloow:latest Rscript -e "rmarkdown::render('/work/docker_test_1.Rmd')"
+
+* Rendering successful!
+
+=== Conclusion and Outlook ===
+
+* Next: Run Container successfully from PowerShell
+
+==1.2 Using RStudio Instance in BCB420 Container==
+
+; Objective
+: Run BCB420 docker container from PowerShell and use RStudio instance in container
+
+Time estimated: 30 min; taken 40 min; date started: 2026-01-21; date completed: 2026-01-21
+
+===Progress===
+
+; Running Docker container
+
+Container run using PowerShell command: 
+
+: docker run -e PASSWORD=changeit --rm -v ${PWD}:/home/rstudio/projects -p 8787:8787 risserlin/bcb420-base-image:winter2026
+
+docker ps shows that the container is running
+
+; Testing RStudio instance
+
+RStudio instance accessed via localhost:8787 in browser
+
+RNotebook created with code from 1.1
+
+Upon attempting to save notebook, gets: 
+: pandoc: /home/rstudio/projects/Docker_test_1.nb.html: withFile: permission denied (Permission denied)
+
+Container closed, run again with: 
+: docker run -e PASSWORD=changeit --rm -v ${PWD}:/home/rstudio/projects -p 8787:8787 --user root risserlin/bcb420-base-image:winter2026
+
+RStudio instance accessed again, new RNotebook created with code from 1.1 and successfully saved in home/rstudio/projects and knit. R HTML file and Firefox HTML Document appear in local directory and home/rstudio/projects in the container
+
