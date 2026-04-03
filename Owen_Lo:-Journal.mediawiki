@@ -37,24 +37,8 @@ __TOC__
 
 = 5. Normalization =
 
-== 5.1 Lecture Notes ==
+[[Owen_Lo:/Journal/Normalization]]
 
-; Variation
-: T
-
-; Normalization by distribution
-Based on assumption that DE and non DE genes behave the same
-
-* Z-scored normalization assumes data is normally distributed
-* Quantile normalization forces distribution of each sample to be the same, most commonly used for microarray data
-
-; Specialised normalization for RNAseq
-* TMM
-* RLE
-
-Make sure data fits assumptions made by normalization method
-
-Normalization should NOT drastically change data
 
 = 4. Identifier Mapping =
 
