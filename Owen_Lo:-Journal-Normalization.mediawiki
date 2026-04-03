@@ -1,6 +1,6 @@
 = Normalization =
 
-== 5.1 Lecture Notes ==
+== 4.1 Lecture Notes ==
 
 ; Variation
 : Normalization meant to suppress technical variation to more clearly observe biological variation
