@@ -73,7 +73,7 @@ Time estimated: 2h; taken ; date started 2026-02-03; date completed
 
 = 3. Assignment #1: Dataset Selection, Clean and Scoring =
 
-[[Owen_Lo:/Journal/Assignment_1]
+[[Owen_Lo:/Journal/Assignment_1]]
 
 == R notebook ==
 
