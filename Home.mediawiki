@@ -1,3 +1,5 @@
 Welcome to the Owen_Lo wiki!
 
 [[Owen_Lo]]
+
+Journal: [[Owen_Lo:/Journal]]
